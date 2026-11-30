@@ -19,6 +19,8 @@
     <dependency><groupId>info.cukes</groupId><artifactId>cucumber-junit</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
     <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>
     <dependency><groupId>com.browserstack</groupId><artifactId>browserstack-java-sdk</artifactId><version>${sdk.version}</version><scope>compile</scope></dependency>
+    <!-- Real suites carry Selenium; the SDK 1.x reporting listener (TestCaseListener) touches WebDriver, so without it every scenario errors with NoClassDefFoundError. -->
+    <dependency><groupId>org.seleniumhq.selenium</groupId><artifactId>selenium-java</artifactId><version>3.141.59</version><scope>test</scope></dependency>
   </dependencies>
   <build>
     <plugins>
