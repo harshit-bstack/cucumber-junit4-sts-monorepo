@@ -34,11 +34,7 @@ dependencies {
 test {
     maxParallelForks = forks
     def sdkJar = sdkJarProp ? file(sdkJarProp) : configurations.testRuntimeClasspath.resolvedConfiguration.resolvedArtifacts.find { it.name == 'browserstack-java-sdk' }?.file
-<<<<<<< HEAD
-    jvmArgs "-javaagent:${sdkJar}", "-DBROWSERSTACK_CONFIG_FILE=${cfg}"
-=======
     if (!findProperty('noSdk')) jvmArgs "-javaagent:${sdkJar}", "-DBROWSERSTACK_CONFIG_FILE=${cfg}"   // -PnoSdk=true runs without the agent
->>>>>>> main
     include '**/*Runner.class'
     if (findProperty('filter')) { filter { includeTestsMatching findProperty('filter') } ; setIncludes(['**/*.class']) }
     testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = false }
