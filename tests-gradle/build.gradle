@@ -28,6 +28,8 @@ dependencies {
     testImplementation "${cukeGroup}:cucumber-java:${cuke}"
     testImplementation "${cukeGroup}:cucumber-junit:${cuke}"
     testImplementation 'junit:junit:4.13.2'
+    // Cucumber 1.x: the SDK's v1 reporting listener needs WebDriver on the classpath (as in real suites)
+    if (c1) testImplementation 'org.seleniumhq.selenium:selenium-java:3.141.59'
     if (sdkJarProp) testImplementation files(sdkJarProp) else testImplementation "com.browserstack:browserstack-java-sdk:${sdk}"
 }
 
