@@ -4,6 +4,8 @@
   <artifactId>shop-tests-c1</artifactId>
   <properties>
     <cucumber.version>1.2.6</cucumber.version>
+    <!-- info.cukes for 1.x; io.cucumber for 2.x (-Dcucumber.group=io.cucumber -Dcucumber.version=2.4.0) -->
+    <cucumber.group>info.cukes</cucumber.group>
     <!-- Published SDK by default; point at a local build with -Dsdk.jar=/abs/path/browserstack-java-sdk.jar -->
     <sdk.jar>${com.browserstack:browserstack-java-sdk:jar}</sdk.jar>
     <!-- Matrix knobs: -Dsdk.version=1.84.0 -Dcucumber.version=7.2.3 -Dfork.count=2 -Dbs.config=browserstack-appautomate.yml -->
@@ -15,8 +17,8 @@
   </properties>
   <dependencies>
     <dependency><groupId>com.demo.shop</groupId><artifactId>shop-app</artifactId><version>${project.version}</version></dependency>
-    <dependency><groupId>info.cukes</groupId><artifactId>cucumber-java</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
-    <dependency><groupId>info.cukes</groupId><artifactId>cucumber-junit</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>${cucumber.group}</groupId><artifactId>cucumber-java</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>${cucumber.group}</groupId><artifactId>cucumber-junit</artifactId><version>${cucumber.version}</version><scope>test</scope></dependency>
     <dependency><groupId>junit</groupId><artifactId>junit</artifactId><version>4.13.2</version><scope>test</scope></dependency>
     <dependency><groupId>com.browserstack</groupId><artifactId>browserstack-java-sdk</artifactId><version>${sdk.version}</version><scope>compile</scope></dependency>
   </dependencies>
